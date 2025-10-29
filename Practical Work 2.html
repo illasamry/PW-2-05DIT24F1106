@@ -1,0 +1,127 @@
+
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POLITEKNIK KUCHING SARAWAK-Student Registration Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">POLITEKNIK KUCHING SARAWAK Student Registration Form</h2>
+    <form id="registrationForm">
+      <div class="mb-3">
+        <label for="studentImage" class="form-label">Student Image (less than 5MB)</label>
+        <input type="file" class="form-control" id="studentImage" />
+      </div>
+      <div class="mb-3">
+        <label for="studentName" class="form-label">Student Name</label>
+        <input type="text" class="form-control" id="studentName" onchange="toUpperCase(this)" />
+      </div>
+      <div class="mb-3">
+        <label for="fatherName" class="form-label">Father's Name</label>
+        <input type="text" class="form-control" id="fatherName" onchange="toUpperCase(this)" />
+      </div>
+      <div class="mb-3">
+        <label for="motherName" class="form-label">Mother's Name</label>
+        <input type="text" class="form-control" id="motherName" onchange="toUpperCase(this)" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Gender</label><br />
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" value="Male" /> Male
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" value="Female" /> Female
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="dob" class="form-label">Date of Birth</label>
+        <input type="date" class="form-control" id="dob" />
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" onfocus="highlightField(this)" onblur="removeHighlight(this)" />
+      </div>
+      <div class="mb-3">
+        <label for="level" class="form-label">Level</label>
+        <select class="form-select" id="level">
+          <option value="Diploma">Diploma</option>
+          <option value="Bachelor">Bachelor</option>
+          <option value="Master">Master</option>
+	  <option value="PHD">PHD</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="department" class="form-label">Department</label>
+        <select class="form-select" id="department">
+          <option value="Computer Engineering">Computer Engineering</option>
+          <option value="Information Technology">Information Technology</option>
+	  <option value="Civil Engineering">Civil Engineering</option>
+	  <option value="Electrical Engineering">Electrical Engineering</option>
+	  <option value="Mechanical Engineering">Mechanical Engineering</option>
+	  <option value="Business Management ">Business Management</option>
+
+
+
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="phone" class="form-label">Tel/Mobile</label>
+        <input type="tel" class="form-control" id="phone" />
+      </div>
+      <div class="mb-3">
+        <label for="state" class="form-label">State</label>
+        <input type="text" class="form-control" id="state" />
+      </div>
+      <div class="mb-3">
+        <label for="city" class="form-label">City</label>
+        <input type="text" class="form-control" id="city" />
+      </div>
+      <div class="mb-3">
+        <label for="postcode" class="form-label">Postcode</label>
+        <input type="text" class="form-control" id="postcode" />
+      </div>
+      <button type="submit" class="btn btn-primary">Register</button>
+      <button type="reset" class="btn btn-secondary">Reset</button>
+    </form>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="successModalLabel">Registration Successful</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          Your details have been saved!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toUpperCase(field) {
+      field.value = field.value.toUpperCase();
+    }
+
+    function highlightField(field) {
+      field.style.backgroundColor = "#e0f7fa";
+    }
+
+    function removeHighlight(field) {
+      field.style.backgroundColor = "";
+    }
+
+    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const modal = new bootstrap.Modal(document.getElementById("successModal"));
+      modal.show();
+    });
+  </script>
+</body>
+</html>
+
